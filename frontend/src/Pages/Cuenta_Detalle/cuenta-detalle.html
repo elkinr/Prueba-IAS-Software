@@ -1,0 +1,19 @@
+<main>
+  <h1>Cuenta {{ cuentaId() }}</h1>
+  <p class="sr-only" aria-live="polite">{{ avisoEstado() }}</p>
+
+  <app-transferencia-form
+    [cuentaOrigenId]="cuentaId()"
+    (transferenciaAprobada)="onTransferenciaAprobada()"
+  />
+
+  <app-movimientos-lista
+    [movimientos]="movimientos()"
+    [pagina]="pagina()"
+    [tamano]="tamano()"
+    [totalElementos]="totalElementos()"
+    [cargando]="cargando()"
+    (cambiarPagina)="cargarMovimientos($event)"
+    (refrescar)="cargarMovimientos(pagina())"
+  />
+</main>

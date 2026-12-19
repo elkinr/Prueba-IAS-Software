@@ -1,18 +1,47 @@
 package backend.Model;
 
-import java.beans.Transient;
 import java.time.Instant;
-
 import org.springframework.data.annotation.Id;
-import org.springframework.data.relational.core.mapping.Column;
+import org.springframework.data.annotation.Transient;
+import org.springframework.data.domain.Persistable;
 import org.springframework.data.relational.core.mapping.Table;
-import org.springframework.transaction.annotation.Transactional;
 
 @Table("transferencias")
-public class Transferencia {
-    
+public class Transferencia implements Persistable<String> {
+
+    @Id
+    private String id;
+
+    @Transient
+    private String idempotencyKey;
+    private Long cuentaOrigenId;
+    private Long cuentaDestinoId;
+    private long monto;
+    private long gmf;
+    private String estado;
+    private Instant fechaHora;
+    private String descripcion;
+
+    @Transient
+    private boolean nueva;
+
+    @Override
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    @Override
+    @Transient
+    public boolean isNew() {
+        return Boolean.TRUE.equals(this.nueva);
+    }
+
     public boolean isNueva() {
-        return nueva;
+        return nueva || id == null;
     }
 
     public void setNueva(boolean nueva) {
@@ -25,37 +54,6 @@ public class Transferencia {
 
     public void setIdempotencyKey(String idempotencyKey) {
         this.idempotencyKey = idempotencyKey;
-    }
-
-    @Id
-    private String id;
-
-    @Column("cuenta_origen_id")
-    private Long cuentaOrigenId;
-
-    @Column("cuenta_destino_id")
-    private Long cuentaDestinoId;
-
-    private Long monto;
-    private Long gmf;
-    private String estado;
-
-    @Column("fecha_hora")
-    private Instant fechaHora;
-
-    private String descripcion;
-
-    @Column("idempotency_key")
-    private String idempotencyKey;
-
-    private boolean nueva = true;
-
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
     }
 
     public Long getCuentaOrigenId() {
@@ -74,19 +72,19 @@ public class Transferencia {
         this.cuentaDestinoId = cuentaDestinoId;
     }
 
-    public Long getMonto() {
+    public long getMonto() {
         return monto;
     }
 
-    public void setMonto(Long monto) {
+    public void setMonto(long monto) {
         this.monto = monto;
     }
 
-    public Long getGmf() {
+    public long getGmf() {
         return gmf;
     }
 
-    public void setGmf(Long gmf) {
+    public void setGmf(long gmf) {
         this.gmf = gmf;
     }
 
@@ -113,6 +111,4 @@ public class Transferencia {
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
     }
-
-    
 }

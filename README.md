@@ -32,4 +32,15 @@ Si ya tienes PostgreSQL instalado como servicio en el equipo, arráncalo antes d
 - **Windows (CMD / PowerShell como Administrador):**
   ```cmd
   sc query state= all | findstr /I postgres
-  net start postgresql-x64-19
+  net start postgresql-x64-
+  
+  ## Frontend — Detalle de cuenta y movimientos
+
+### Alcance implementado
+- Visualización del historial de movimientos en hora de Colombia y valores en COP.
+- Adaptación de `cuenta-detalle` para consumir respuestas en array plano y estructuras paginadas.
+- Paginación con validación numérica (`Number.isFinite`) para evitar `NaN` y estados de carga/vacío en `lista-movimientos`.
+- Formulario de transferencia integrado a la vista de cuenta.
+
+### Consideraciones de paginación
+- Si `/movimientos` responde con un array plano sin metadatos de total, `totalPaginas` se calcula con el respaldo disponible;

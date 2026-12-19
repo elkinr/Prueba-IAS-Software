@@ -1,0 +1,91 @@
+<section aria-labelledby="titulo-transferencia">
+  <h2 id="titulo-transferencia">Transferir desde cuenta {{ cuentaOrigenId }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="solicitarConfirmacion()" novalidate>
+    <div>
+      <label for="cuentaDestinoNumero">Cuenta destino (10 dígitos)</label>
+      <input
+        id="cuentaDestinoNumero"
+        type="text"
+        inputmode="numeric"
+        maxlength="10"
+        formControlName="cuentaDestinoNumero"
+        [attr.aria-invalid]="form.controls.cuentaDestinoNumero.invalid && form.controls.cuentaDestinoNumero.touched || !!erroresCampo()['cuentaDestinoNumero']"
+        aria-describedby="err-destino"
+      />
+      <div id="err-destino" role="alert">
+        @if (erroresCampo()['cuentaDestinoNumero']) {
+          <span>{{ erroresCampo()['cuentaDestinoNumero'] }}</span>
+        } @else if (form.controls.cuentaDestinoNumero.touched && form.controls.cuentaDestinoNumero.invalid) {
+          <span>Ingresa exactamente 10 dígitos numéricos.</span>
+        }
+      </div>
+    </div>
+
+    <div>
+      <label for="monto">Monto (COP)</label>
+      <input
+        id="monto"
+        type="number"
+        min="1000"
+        max="20000000"
+        step="1"
+        formControlName="monto"
+        [attr.aria-invalid]="form.controls.monto.invalid && form.controls.monto.touched || !!erroresCampo()['monto']"
+        aria-describedby="err-monto"
+      />
+      <div id="err-monto" role="alert">
+        @if (erroresCampo()['monto']) {
+          <span>{{ erroresCampo()['monto'] }}</span>
+        } @else if (form.controls.monto.touched && form.controls.monto.invalid) {
+          <span>Debe ser un entero entre $ 1.000 y $ 20.000.000.</span>
+        }
+      </div>
+    </div>
+
+    <div>
+      <label for="descripcion">Descripción (opcional, máx. 60 caracteres)</label>
+      <input
+        id="descripcion"
+        type="text"
+        maxlength="60"
+        formControlName="descripcion"
+        [attr.aria-invalid]="form.controls.descripcion.invalid && form.controls.descripcion.touched || !!erroresCampo()['descripcion']"
+        aria-describedby="err-desc"
+      />
+      <div id="err-desc" role="alert">
+        @if (erroresCampo()['descripcion']) {
+          <span>{{ erroresCampo()['descripcion'] }}</span>
+        } @else if (form.controls.descripcion.touched && form.controls.descripcion.invalid) {
+          <span>Máximo 60 caracteres.</span>
+        }
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="enviando()">Continuar</button>
+  </form>
+
+  @if (pendienteConfirmacion()) {
+    <div role="dialog" aria-modal="true" aria-labelledby="titulo-confirmar">
+      <h3 id="titulo-confirmar">Confirmar transferencia</h3>
+      <p>Destino: <strong>{{ form.controls.cuentaDestinoNumero.value }}</strong></p>
+      <p>Monto: <strong>{{ form.controls.monto.value | copCurrency }}</strong></p>
+      <button type="button" (click)="confirmarYEnviar()" [disabled]="enviando()">
+        {{ enviando() ? 'Procesando...' : 'Confirmar envío' }}
+      </button>
+      <button type="button" (click)="cancelarConfirmacion()" [disabled]="enviando()">Cancelar</button>
+    </div>
+  }
+
+  @if (errorGeneral()) {
+    <p role="alert">{{ errorGeneral() }}</p>
+  }
+
+  @if (resultado(); as r) {
+    <div role="status" aria-live="polite">
+      <p>Transferencia {{ r.id }} {{ r.estado }}.</p>
+      <p>GMF: {{ r.gmf | copCurrency }}</p>
+      <p>Total debitado: {{ r.totalDebitado | copCurrency }}</p>
+    </div>
+  }
+</section>

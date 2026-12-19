@@ -9,6 +9,7 @@ public final class TransferenciaDtos {
     public record CrearTransferenciaRequest(
         Long cuentaOrigenId,
         Long cuentaDestinoId,
+        String cuentaDestinoNumero,
         Long monto,
         String descripcion
     ) {}
@@ -17,10 +18,10 @@ public final class TransferenciaDtos {
         String id,
         Long cuentaOrigenId,
         Long cuentaDestinoId,
-        Long monto,
-        Long gmf,
+        long monto,
+        long gmf,
         String estado,
         Instant fechaHora,
         String descripcion
-    ) {}
+) {}
 }
